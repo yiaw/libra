@@ -63,7 +63,12 @@ def muat_json(teks):
 
 
 def muat_csv(teks):
-    pembaca = csv.DictReader(teks.splitlines())
+    # CSV dari Excel locale Indonesia memakai pemisah titik koma dan
+    # sering diawali BOM; harga desimal koma jadi tidak perlu tanda kutip.
+    teks = teks.lstrip("\ufeff")
+    baris_pertama = next((b for b in teks.splitlines() if b.strip()), "")
+    pemisah = ";" if baris_pertama.count(";") > baris_pertama.count(",") else ","
+    pembaca = csv.DictReader(teks.splitlines(), delimiter=pemisah)
     if pembaca.fieldnames is None:
         raise ValueError("CSV kosong atau tanpa baris judul")
     hasil = [_bersihkan(b, i + 2) for i, b in enumerate(pembaca)]
@@ -73,7 +78,7 @@ def muat_csv(teks):
 
 
 def muat_file(path):
-    teks = Path(path).read_text(encoding="utf-8")
+    teks = Path(path).read_text(encoding="utf-8-sig")
     akhir = Path(path).suffix.lower()
     if akhir == ".json":
         return muat_json(teks)
