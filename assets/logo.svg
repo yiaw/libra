@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Dua label harga di timbangan">
+  <rect width="240" height="240" rx="48" fill="#FFF6E3"/>
+  <g stroke="#1F2937" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M120 42v132" fill="none"/>
+    <path d="M44 62h152" fill="none"/>
+    <path d="M44 62 24 112M44 62l20 50" fill="none" stroke-width="6"/>
+    <path d="M196 62l-20 50M196 62l20 50" fill="none" stroke-width="6"/>
+    <path d="M82 196h76" fill="none"/>
+    <path d="M96 196l24-22 24 22" fill="none"/>
+  </g>
+  <circle cx="120" cy="52" r="11" fill="#1F2937"/>
+  <path d="M14 112h60a30 18 0 0 1-60 0z" fill="#0F766E"/>
+  <path d="M166 112h60a30 18 0 0 1-60 0z" fill="#F59E0B"/>
+  <g transform="rotate(-14 44 96)">
+    <path d="M22 74h34l14 14-28 28-20-20z" fill="#0F766E" stroke="#1F2937" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="34" cy="86" r="5" fill="#FFF6E3"/>
+  </g>
+  <g transform="rotate(14 196 96)">
+    <path d="M184 74h34l-6 42-28-28 14-14z" fill="#F59E0B" stroke="#1F2937" stroke-width="6" stroke-linejoin="round" transform="translate(-14 0)"/>
+    <circle cx="196" cy="86" r="5" fill="#FFF6E3"/>
+  </g>
+</svg>

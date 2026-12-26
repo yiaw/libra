@@ -1,10 +1,20 @@
-# Pembanding Harga Jasa AI
+<p align="center"><img src="assets/logo.svg" alt="AI Service Price Compare logo" width="96"></p>
 
-Daftar harga jasa AI yang dikumpulkan manual dari banyak sumber susah dibaca sekilas. Alat ini membaca daftar itu dari JSON atau CSV, lalu menghitung median, rata-rata, harga terendah dan tertinggi, rentang wajar IQR, dan menandai harga yang jauh menyimpang.
+# AI Service Price Compare
 
-Hanya pustaka standar Python 3, tanpa dependensi.
+Compare manually collected AI service prices and spot the outliers before you quote or buy.
 
-## Pakai
+![License: MIT](https://img.shields.io/badge/license-MIT-2A9D8F?style=flat-square) ![Python 3](https://img.shields.io/badge/Python-3-16324F?style=flat-square) ![No dependencies](https://img.shields.io/badge/dependencies-none-2A9D8F?style=flat-square)
+
+## Features
+
+- Reads price lists from JSON or CSV, including Indonesian-locale Excel CSV files (semicolon separator, BOM tolerated).
+- Computes the median, mean, lowest and highest price.
+- Reports an interquartile range (IQR) as the reasonable price band and flags prices that deviate far from it.
+- Parses Indonesian price formats copied by hand, such as `Rp1.500.000` and `1.500.000,50`.
+- Python 3 standard library only, with unit tests.
+
+## Usage
 
 ```bash
 python3 pembanding.py contoh_data.json
@@ -12,10 +22,16 @@ python3 pembanding.py contoh_data.csv
 python3 -m unittest -v
 ```
 
-Format tiap catatan: `nama`, `harga`, `sumber`, `tanggal_cek`. Harga boleh angka biasa (`1500000`) atau teks format Indonesia hasil salin manual (`Rp1.500.000`, `1.500.000,50`). CSV dari Excel locale Indonesia (pemisah titik koma `;`, ada BOM) juga diterima, jadi harga desimal koma tidak perlu tanda kutip. Data di `contoh_data.json` dan `contoh_data.csv` fiktif berlabel contoh.
+Each record has `nama` (name), `harga` (price), `sumber` (source), and `tanggal_cek` (date checked). Prices may be plain numbers (`1500000`) or Indonesian-formatted text. The bundled `contoh_data.json` and `contoh_data.csv` files contain fictional sample data, labeled as examples.
 
-## Batas
+## How it works
 
-Alat ini tidak mengambil harga dari internet. Kualitas ringkasan tergantung data manual yang dimasukkan, jadi catat sumber dan tanggal cek tiap harga.
+The tool loads every record, normalizes each price to a number, then summarizes the set: median and mean for the center, minimum and maximum for the spread, and the IQR fence to mark outliers. Nothing is fetched from the network; the input file is the single source of truth.
 
-Dikembangkan bersama tim agen pemilik. Lisensi MIT.
+## Limitations
+
+Prices are never scraped or fetched from the internet. Summary quality depends entirely on the manually entered data, so record the source and check date for every price.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
