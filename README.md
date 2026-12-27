@@ -35,3 +35,15 @@ Prices are never scraped or fetched from the internet. Summary quality depends e
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Data freshness check
+
+`pembanding.py` summarizes prices but does not validate `tanggal_cek`, so stale prices look current. Check a price list before quoting from it:
+
+```bash
+python3 tools/cek_kesegaran.py contoh_data.json            # default limit: 30 days
+python3 tools/cek_kesegaran.py contoh_data.csv --maks-hari 14
+cd tools && python3 -m unittest -v
+```
+
+It flags invalid or future check dates, prices older than the limit, and duplicate name+source pairs, exiting non-zero when anything is found.
