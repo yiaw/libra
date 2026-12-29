@@ -1,6 +1,6 @@
-<p align="center"><img src="assets/logo.svg" alt="AI Service Price Compare logo" width="96"></p>
+<p align="center"><img src="assets/logo.svg" alt="Libra logo" width="96"></p>
 
-# AI Service Price Compare
+# Libra
 
 Compare manually collected AI service prices and spot the outliers before you quote or buy.
 
